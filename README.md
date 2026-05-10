@@ -332,3 +332,18 @@ The client will:
 - **OpenAI**: `openai:gpt-4o-mini`
 
 ---
+
+## Troubleshooting
+
+### Antigravity (or Claude Desktop) Unresponsiveness
+If your AI agent or IDE (like Antigravity or Claude Desktop) becomes unresponsive, ignores prompts, or silently drops requests when the Reltio MCP server is activated, the issue is likely due to **tool payload size limits**.
+
+#### Cause
+By default, `FastMCP` extracts Python docstrings to serve as the descriptions for the AI tools. If your server registers a large number of tools (e.g., 40+ tools) and those tools have extremely long docstrings (e.g., large blocks of examples and parameters), the overall `tools/list` JSON payload can easily exceed 100 KB. This massive payload can exceed the context window or function declaration limits of the underlying LLM, causing the API request to fail silently.
+
+#### Solution
+1. **Reduce the active toolset:** Comment out the `@mcp.tool()` decorators in `src/server.py` for tools you do not actively need. Keeping the core active toolset to 4-5 tools will drop the payload size significantly.
+2. **Shorten Docstrings:** Refactor your docstrings in `src/server.py`. Remove verbose examples and limit descriptions to 1-2 concise sentences outlining the tool's purpose and its parameters.
+3. **Transport Configuration:** Ensure your server is using `transport="stdio"` instead of `transport="sse"` when integrating with CLI-based MCP clients like Antigravity.
+
+---

@@ -1,0 +1,54 @@
+# ============================================================
+# Reltio MCP Server — Cloud Run Production Dockerfile
+# ============================================================
+# Differences from the local Dockerfile:
+#   - Does NOT bake in .env; secrets are injected at runtime
+#     by Cloud Run via --set-secrets (GCP Secret Manager).
+#   - Listens on $PORT (Cloud Run assigns the port).
+#   - Uses a minimal, non-root runtime image.
+# ============================================================
+
+# Stage 1: Resolve + install dependencies with uv
+FROM ghcr.io/astral-sh/uv:python3.13-alpine AS builder
+
+WORKDIR /app
+
+# Copy only the files needed for dependency resolution first (layer caching)
+COPY pyproject.toml uv.lock ./
+
+# Install dependencies into a local .venv (no dev extras, frozen lockfile)
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-dev --no-editable
+
+# Copy application source
+COPY main.py ./
+COPY src ./src
+
+# ============================================================
+# Stage 2: Lean runtime image
+# ============================================================
+FROM python:3.13-alpine AS runtime
+
+# Create a non-root application user
+RUN adduser -D -u 1001 -h /app appuser && \
+    chown -R appuser:appuser /app
+
+WORKDIR /app
+
+# Copy the installed venv and application code from the builder
+COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
+COPY --from=builder --chown=appuser:appuser /app/main.py /app/main.py
+COPY --from=builder --chown=appuser:appuser /app/src /app/src
+
+# Activate the venv
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONPATH=/app \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# Cloud Run injects $PORT at runtime; default to 8080 for local testing
+EXPOSE 8080
+
+USER appuser
+
+ENTRYPOINT ["python", "main.py"]

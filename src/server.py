@@ -379,7 +379,7 @@ async def update_entity_attributes_tool(entity_id: str, updates: List[Dict[str, 
     return result
 
 
-@mcp.tool()
+# @mcp.tool()
 async def get_entity_match_history_tool(entity_id: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Find the match history for a specific entity
     
@@ -399,7 +399,7 @@ async def get_entity_match_history_tool(entity_id: str, tenant_id: str = RELTIO_
     """
     return await get_entity_match_history(entity_id, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_relation_details_tool(relation_id: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Get detailed information about a Reltio relation by ID
     
@@ -461,7 +461,7 @@ async def find_potential_matches_tool(search_type: str = "match_rule", filter: s
     return await find_potential_matches(search_type, filter, entity_type, tenant_id, max_results, offset, search_filters)
 
 
-@mcp.tool()
+# @mcp.tool()
 async def get_potential_matches_stats_tool(min_matches: int = 0, tenant_id: str = RELTIO_TENANT) -> dict:
     """Get the total, entity-level, and match-rule-level counts of potential matches in the tenant
         
@@ -489,7 +489,7 @@ async def get_potential_matches_stats_tool(min_matches: int = 0, tenant_id: str 
     return await get_potential_match_apis(min_matches, tenant_id)
 
 
-@mcp.tool()
+# @mcp.tool()
 async def merge_entities_tool(entity_ids: List[str], tenant_id: str = RELTIO_TENANT) -> dict:
     """Merge two entities in Reltio
     
@@ -512,7 +512,7 @@ async def merge_entities_tool(entity_ids: List[str], tenant_id: str = RELTIO_TEN
     """
     return await merge_entities(entity_ids, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def reject_entity_match_tool(source_id: str, target_id: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Mark an entity as not a match (reject the potential duplicate)
     
@@ -533,7 +533,7 @@ async def reject_entity_match_tool(source_id: str, target_id: str, tenant_id: st
     """
     return await reject_entity_match(source_id, target_id, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def export_merge_tree_tool(email_id: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Export the merge tree for all entities in a specific tenant.
     This tool allows you to export the merge tree data for all entities in a tenant. This is an asynchronous request that returns the IDs of tasks, which export data. Using these IDs you can track the status of these tasks. After completion of the tasks, a link to the result files is sent to the specified email address.
@@ -574,7 +574,7 @@ async def get_business_configuration_tool(tenant_id: str = RELTIO_TENANT) -> dic
     """
     return await get_business_configuration(tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_tenant_permissions_metadata_tool(tenant_id: str = RELTIO_TENANT) -> dict:
     """Get the permissions and security metadata for a specific tenant
     
@@ -593,7 +593,7 @@ async def get_tenant_permissions_metadata_tool(tenant_id: str = RELTIO_TENANT) -
     """
     return await get_tenant_permissions_metadata(tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_tenant_metadata_tool(tenant_id: str = RELTIO_TENANT) -> dict:
     """Get the tenant metadata details from the business configuration for a specific tenant
         Tenant metadata details includes: uri, description, schemaVersion, number_of_sources, label, createdTime, updatedTime, createdBy, updatedBy, number_of_entity_types, 
@@ -705,7 +705,7 @@ async def get_entity_type_definition_tool(entity_type: str, tenant_id: str = REL
     """
     return await get_entity_type_definition(entity_type, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_change_request_type_definition_tool(change_request_type: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Get the change request type definition for a specified change request type from the business configuration of a specific tenant
         The specified change request type should be in the format of "configuration/changeRequestTypes/<change_request_type>".
@@ -756,7 +756,7 @@ async def get_relation_type_definition_tool(relation_type: str, tenant_id: str =
     """
     return await get_relation_type_definition(relation_type, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_interaction_type_definition_tool(interaction_type: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Get the interaction type definition for a specified interaction type from the business configuration of a specific tenant
         The specified interaction type should be in the format of "configuration/interactionTypes/<interaction_type>".
@@ -782,7 +782,7 @@ async def get_interaction_type_definition_tool(interaction_type: str, tenant_id:
     """
     return await get_interaction_type_definition(interaction_type, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_graph_type_definition_tool(graph_type: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Get the graph type definition for a specified graph type from the business configuration of a specific tenant
         The specified graph type should be in the format of "configuration/graphTypes/<graph_type>".
@@ -811,7 +811,7 @@ async def get_graph_type_definition_tool(graph_type: str, tenant_id: str = RELTI
     """
     return await get_graph_type_definition(graph_type, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_grouping_type_definition_tool(grouping_type: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Get the grouping type definition for a specified grouping type from the business configuration of a specific tenant
         The specified grouping type should be in the format of "configuration/groupingTypes/<grouping_type>".
@@ -834,7 +834,7 @@ async def get_grouping_type_definition_tool(grouping_type: str, tenant_id: str =
     """
     return await get_grouping_type_definition(grouping_type, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_merge_activities_tool(timestamp_gt: int, event_types: Optional[List[str]] = None, 
                                     timestamp_lt: Optional[int] = None, entity_type: Optional[str] = None, 
                                     user: Optional[str] = None, tenant_id: str = RELTIO_TENANT, 
@@ -891,7 +891,7 @@ async def get_merge_activities_tool(timestamp_gt: int, event_types: Optional[Lis
         max_results=max_results
     )
 
-@mcp.tool()
+# @mcp.tool()
 async def capabilities_tool() -> dict:
     """List all capabilities (resources, tools, and prompts) available in this server
     
@@ -1130,7 +1130,7 @@ async def create_entity_tool(entities: List[Dict[str, Any]], return_objects: boo
     return await create_entities(entities, return_objects, execute_lca, tenant_id)
 
 
-@mcp.tool()
+# @mcp.tool()
 async def get_entity_graph_tool(entity_id: str, select: str = "label", graph_type_uris: str = "",
                                 relation_type_uris: str = "", entity_type_uris: str = "", deep: int = 1,
                                 max_results: int = 100, activeness_enabled: bool = True, return_inactive: bool = False,
@@ -1183,7 +1183,7 @@ async def get_entity_graph_tool(entity_id: str, select: str = "label", graph_typ
                                  return_data_anyway, options, tenant_id)
 
 
-@mcp.tool()
+# @mcp.tool()
 async def get_entity_parents_tool(entity_id: str, graph_type_uris: str, select: str = "uri,label,type,secondaryLabel",
                                   options: str = "", tenant_id: str = RELTIO_TENANT) -> dict:
     """This tool queries the Reltio API to find all parent paths for a given entity, traversing the specified graph types.
@@ -1353,7 +1353,7 @@ async def create_relationships_tool(relations: List[Dict[str, Any]], options: Op
     """
     return await create_relationships(relations, options, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def delete_relation_tool(relation_id: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Delete a relation object from a tenant using the DELETE operation
     
@@ -1381,7 +1381,7 @@ async def delete_relation_tool(relation_id: str, tenant_id: str = RELTIO_TENANT)
     """
     return await delete_relation(relation_id, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_entity_relations_tool(entity_id: str, entity_types: List[str], sort_by: str = "",
                                    in_relations: Optional[List[str]] = None, out_relations: Optional[List[str]] = None,
                                    offset: int = 0, max: int = 10, show_relationship: str = "",
@@ -1494,7 +1494,7 @@ async def get_entity_relations_tool(entity_id: str, entity_types: List[str], sor
                                      relation_filter, return_objects, return_dates, return_labels, id, 
                                      suggested, limit_credits_consumption, return_data_anyway, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def relation_search_tool(filter: str = "", select: str = "", max: int = 10, offset: int = 0,
                                 sort: str = "", order: str = "asc", options: str = "",
                                 activeness: str = "active", tenant_id: str = RELTIO_TENANT) -> dict:
@@ -1617,7 +1617,7 @@ async def relation_search_tool(filter: str = "", select: str = "", max: int = 10
 # NEW ACTIVITY TOOLS
 # ============================================================================
 
-@mcp.tool()
+# @mcp.tool()
 async def check_user_activity_tool(username: str, days_back: int = 7, tenant_id: str = RELTIO_TENANT) -> dict:
     """Check if a user has been active in the system within a specified number of days
     
@@ -1654,7 +1654,7 @@ async def check_user_activity_tool(username: str, days_back: int = 7, tenant_id:
 # NEW INTERACTION TOOLS
 # ============================================================================
 
-@mcp.tool()
+# @mcp.tool()
 async def get_entity_interactions_tool(entity_id: str, max: int = 50, offset: int = 0, 
                                       order: str = "asc", sort: str = "", filter: str = "",
                                       tenant_id: str = RELTIO_TENANT) -> dict:
@@ -1719,7 +1719,7 @@ async def get_entity_interactions_tool(entity_id: str, max: int = 50, offset: in
     """
     return await get_entity_interactions(entity_id, max, offset, order, sort, filter, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def create_interaction_tool(interactions: List[Dict[str, Any]], source_system: str = "configuration/sources/Reltio",
                                   crosswalk_value: str = "", return_objects: bool = True, options: str = "",
                                   tenant_id: str = RELTIO_TENANT) -> dict:
@@ -1827,7 +1827,7 @@ async def create_interaction_tool(interactions: List[Dict[str, Any]], source_sys
 # NEW LOOKUP TOOLS
 # ============================================================================
 
-@mcp.tool()
+# @mcp.tool()
 async def rdm_lookups_list_tool(lookup_type: str, tenant_id: str = RELTIO_TENANT, max_results: int = 10,
                                 display_name_prefix: str = "") -> dict:
     """List lookups based on the given RDM lookup type
@@ -1871,7 +1871,7 @@ async def rdm_lookups_list_tool(lookup_type: str, tenant_id: str = RELTIO_TENANT
 # NEW USER TOOLS
 # ============================================================================
 
-@mcp.tool()
+# @mcp.tool()
 async def get_users_by_role_and_tenant_tool(role: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Get users by role and tenant
     
@@ -1905,7 +1905,7 @@ async def get_users_by_role_and_tenant_tool(role: str, tenant_id: str = RELTIO_T
     """
     return await get_users_by_role_and_tenant(role, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_users_by_group_and_tenant_tool(group: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Get users by group and tenant
     
@@ -1944,7 +1944,7 @@ async def get_users_by_group_and_tenant_tool(group: str, tenant_id: str = RELTIO
 # NEW WORKFLOW TOOLS
 # ============================================================================
 
-@mcp.tool()
+# @mcp.tool()
 async def get_user_workflow_tasks_tool(assignee: str, tenant_id: str = RELTIO_TENANT, offset: int = 0, 
                                       max_results: int = 10) -> dict:
     """Get workflow tasks for a specific user with total count and detailed task information
@@ -1977,7 +1977,7 @@ async def get_user_workflow_tasks_tool(assignee: str, tenant_id: str = RELTIO_TE
     """
     return await get_user_workflow_tasks(assignee, tenant_id, offset, max_results)
 
-@mcp.tool()
+# @mcp.tool()
 async def reassign_workflow_task_tool(task_id: str, assignee: str, tenant_id: str = RELTIO_TENANT) -> dict:
     """Reassign a workflow task to a different user for load balancing and task distribution
     
@@ -2004,7 +2004,7 @@ async def reassign_workflow_task_tool(task_id: str, assignee: str, tenant_id: st
     """
     return await reassign_workflow_task(task_id, assignee, tenant_id)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_possible_assignees_tool(tenant_id: str = RELTIO_TENANT, tasks: Optional[List[str]] = None,
                                      task_filter: Optional[Dict[str, Any]] = None, 
                                      exclude: Optional[List[str]] = None) -> dict:
@@ -2057,7 +2057,7 @@ async def get_possible_assignees_tool(tenant_id: str = RELTIO_TENANT, tasks: Opt
     """
     return await get_possible_assignees(tenant_id, tasks, task_filter, exclude)
 
-@mcp.tool()
+# @mcp.tool()
 async def retrieve_tasks_tool(tenant_id: str = RELTIO_TENANT, assignee: Optional[str] = None,
                              process_instance_id: Optional[str] = None, process_type: Optional[str] = None,
                              process_types: Optional[List[str]] = None, offset: int = 0, max_results: int = 10,
@@ -2134,7 +2134,7 @@ async def retrieve_tasks_tool(tenant_id: str = RELTIO_TENANT, assignee: Optional
                                ascending, task_type, created_after, created_before, state, object_uris, 
                                show_task_variables, show_task_local_variables, object_filter)
 
-@mcp.tool()
+# @mcp.tool()
 async def get_task_details_tool(task_id: str, tenant_id: str = RELTIO_TENANT, 
                                 show_task_variables: bool = False,
                                 show_task_local_variables: bool = False) -> dict:
@@ -2198,7 +2198,7 @@ async def get_task_details_tool(task_id: str, tenant_id: str = RELTIO_TENANT,
     """
     return await get_task_details(task_id, tenant_id, show_task_variables, show_task_local_variables)
 
-@mcp.tool()
+# @mcp.tool()
 async def start_process_instance_tool(process_type: str, object_uris: List[str], 
                                      tenant_id: str = RELTIO_TENANT, comment: Optional[str] = None, 
                                      variables: Optional[Dict[str, Any]] = None) -> dict:
@@ -2243,7 +2243,7 @@ async def start_process_instance_tool(process_type: str, object_uris: List[str],
     """
     return await start_process_instance(process_type, object_uris, tenant_id, comment, variables)
 
-@mcp.tool()
+# @mcp.tool()
 async def execute_task_action_tool(task_id: str, action: str, tenant_id: str = RELTIO_TENANT,
                                   process_instance_comment: Optional[str] = None) -> dict:
     """Execute an action on a workflow task
@@ -2276,7 +2276,7 @@ async def execute_task_action_tool(task_id: str, action: str, tenant_id: str = R
     """
     return await execute_task_action(task_id, action, tenant_id, process_instance_comment)
 
-@mcp.tool()
+# @mcp.tool()
 async def unmerge_entity_tool(origin_entity_id: str, contributor_entity_id: str, tenant_id: str = RELTIO_TENANT, tree: bool = False) -> dict:
     """Unmerge a contributor entity from a merged entity with optional tree behavior - either keeping any profiles merged beneath the contributor intact within the origin entity (tree=False) or unmerging the contributor along with all profiles merged beneath it from a merged entity (tree=True).
     

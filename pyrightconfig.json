@@ -1,0 +1,9 @@
+{
+  "include": ["."],
+  "extraPaths": ["."],
+  "pythonVersion": "3.13",
+  "pythonPlatform": "All",
+  "typeCheckingMode": "basic",
+  "venvPath": ".",
+  "venv": ".venv"
+}

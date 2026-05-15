@@ -22,10 +22,7 @@ os.environ.setdefault("FASTMCP_PORT", port)
 
 from src.server import mcp
 
-# Get the internal Starlette app from FastMCP
-app = mcp.sse_app()
-
-@app.route("/tools/call", methods=["POST"])
+@mcp.custom_route("/tools/call", methods=["POST"])
 async def call_tool_rest(request: Request):
     """
     Direct HTTP POST endpoint for calling MCP tools without SSE overhead.
@@ -80,10 +77,13 @@ async def call_tool_rest(request: Request):
     except Exception as e:
         return JSONResponse({"error": str(e)}, status_code=500)
 
-@app.route("/health", methods=["GET"])
+@mcp.custom_route("/health", methods=["GET"])
 async def health_check_rest(request: Request):
     """Simple health check for Cloud Run and external monitoring."""
     return JSONResponse({"status": "ok", "service": "reltio-mcp-server"})
+
+# Get the internal Starlette app from FastMCP (now includes our custom routes)
+app = mcp.sse_app()
 
 def run():
     """Run the MCP server using uvicorn to support our custom routes."""

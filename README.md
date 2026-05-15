@@ -14,6 +14,7 @@
 - [Client Prerequisites](#client-prerequisites)
 - [Running the Server](#running-the-server)
 - [Integration with Claude Desktop App](#integration-with-claude-desktop-app)
+- [Hybrid Architecture (SSE & REST)](#hybrid-architecture-sse--rest)
 - [Custom MCP Client Integration](#custom-mcp-client-integration)
 - [Testing](#testing)
 - [Agent Client](#agent-client)
@@ -207,6 +208,38 @@ ps aux | grep "mcp-remote http://localhost:8000/sse" | grep -v grep | awk '{prin
 ```powershell
 Get-CimInstance -ClassName Win32_Process -Filter "CommandLine LIKE '%mcp-remote http://localhost:8000/sse%'" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 ```
+
+---
+
+## Hybrid Architecture (SSE & REST)
+
+This server supports a dual-transport architecture, allowing it to serve both stateful AI assistants and stateless automation scripts simultaneously.
+
+### 1. Stateful SSE (`/sse`)
+Standard MCP protocol using Server-Sent Events. 
+- **Use Case**: AI Assistants (Claude Desktop, IDEs, etc.).
+- **Benefits**: Support for tool discovery, progress notifications, and stateful sessions.
+- **Endpoint**: `http://localhost:8080/sse`
+
+### 2. Stateless REST (`/tools/call`)
+A custom REST-like endpoint for direct tool execution.
+- **Use Case**: Serverless functions (GCP Cloud Functions), legacy scripts, or simple HTTP clients.
+- **Benefits**: No session management, lower overhead, and highly resilient to network drops (no "EOF" errors).
+- **Endpoint**: `http://localhost:8080/tools/call`
+
+#### Example REST Call (cURL):
+```bash
+curl -X POST http://localhost:8080/tools/call \
+     -H "Content-Type: application/json" \
+     -d '{
+       "tool": "search_entities_tool",
+       "arguments": {
+         "filter": "equals(attributes.Name, '\''Acme Corp'\'')",
+         "entity_type": "Organization"
+       }
+     }'
+```
+
 ---
 
 ## Custom MCP Client Integration
